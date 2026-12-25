@@ -1,0 +1,25 @@
+{
+  "name": "@wenji/asset-tools",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "bake": "node bake.mjs",
+    "optimize": "node optimize.mjs",
+    "verify": "node verify.mjs",
+    "benchmark": "node benchmark.mjs",
+    "manifest": "node build-manifest.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@napi-rs/canvas": "^0.1.80",
+    "meshoptimizer": "^0.24.0",
+    "sharp": "^0.35.6",
+    "three": "^0.149.0"
+  }
+}

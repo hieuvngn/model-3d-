@@ -1,0 +1,3 @@
+module.exports=[75708,a=>{"use strict";let b=[{id:"night-market",title:"Chợ Đêm Giấy",tagline:"Dạo một vòng chợ đêm bằng giấy cắt.",description:"Bản demo tối giản dùng các asset GLB đã bake từ thư viện procedural: bàn ghế, ghế đẩu, thùng rác, chậu hoa và mái che.",levels:[{id:"stall-row",title:"Dãy sạp"},{id:"courtyard",title:"Sân nhỏ"}]}];a.s(["B",0,b,"m",0,function(a){return b.find(b=>b.id===a)??null}])}];
+
+//# sourceMappingURL=runtime_src_catalog_0_gul6zwrno7f.js.map

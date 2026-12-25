@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-03T14:44:17.801Z",
+  "assets": [
+    {
+      "id": "env/trash-bin",
+      "source": "env-props.js",
+      "category": "static",
+      "sourceStats": {
+        "nodes": 13,
+        "meshes": 12,
+        "drawCalls": 12,
+        "triangles": 396,
+        "materials": 7,
+        "textures": 0,
+        "sprites": 0,
+        "lights": 0,
+        "instancedMeshes": 0,
+        "frames": 0
+      },
+      "exportedStats": {
+        "nodes": 13,
+        "meshes": 12,
+        "drawCalls": 12,
+        "triangles": 396,
+        "materials": 7,
+        "textures": 0
+      },
+      "removed": {
+        "sprites": 0,
+        "instanced": 0,
+        "cameras": 0,
+        "others": 0
+      },
+      "collapse": {
+        "collapsed": 12,
+        "protectedNodes": 0
+      },
+      "animation": null,
+      "glbBytes": 49648,
+      "sha256": "38b9b0f9509388fdc5fec6b69830580bba8ae13092d0821b9f63ad50172518dd",
+      "bakeMs": 39
+    },
+    {
+      "id": "env/table-set",
+      "source": "env-furniture.js",
+      "category": "static",
+      "sourceStats": {
+        "nodes": 51,
+        "meshes": 46,
+        "drawCalls": 46,
+        "triangles": 1184,
+        "materials": 7,
+        "textures": 0,
+        "sprites": 0,
+        "lights": 0,
+        "instancedMeshes": 0,
+        "frames": 0
+      },
+      "exportedStats": {
+        "nodes": 51,
+        "meshes": 46,
+        "drawCalls": 46,
+        "triangles": 1184,
+        "materials": 7,
+        "textures": 0
+      },
+      "removed": {
+        "sprites": 0,
+        "instanced": 0,
+        "cameras": 0,
+        "others": 0
+      },
+      "collapse": {
+        "collapsed": 46,
+        "protectedNodes": 0
+      },
+      "animation": null,
+      "glbBytes": 153828,
+      "sha256": "122023944b530051907989632a58a715705cb37ca36709c1f23e72475f0288e4",
+      "bakeMs": 16
+    },
+    {
+      "id": "env/stool-stack",
+      "source": "env-furniture.js",
+      "category": "static",
+      "sourceStats": {
+        "nodes": 37,
+        "meshes": 30,
+        "drawCalls": 30,
+        "triangles": 768,
+        "materials": 4,
+        "textures": 0,
+        "sprites": 0,
+        "lights": 0,
+        "instancedMeshes": 0,
+        "frames": 0
+      },
+      "exportedStats": {
+        "nodes": 37,
+        "meshes": 30,
+        "drawCalls": 30,
+        "triangles": 768,
+        "materials": 4,
+        "textures": 0
+      },
+      "removed": {
+        "sprites": 0,
+        "instanced": 0,
+        "cameras": 0,
+        "others": 0
+      },
+      "collapse": {
+        "collapsed": 30,
+        "protectedNodes": 0
+      },
+      "animation": null,
+      "glbBytes": 100096,
+      "sha256": "c9f168c230ab1866bc51bb0e691543fcb1b586d8425069ef57fcbe231898e87a",
+      "bakeMs": 6.2
+    },
+    {
+      "id": "env/flower-pot",
+      "source": "env-props.js",
+      "category": "animated",
+      "sourceStats": {
+        "nodes": 53,
+        "meshes": 45,
+        "drawCalls": 45,
+        "triangles": 3032,
+        "materials": 8,
+        "textures": 0,
+        "sprites": 0,
+        "lights": 0,
+        "instancedMeshes": 0,
+        "frames": 1
+      },
+      "exportedStats": {
+        "nodes": 53,
+        "meshes": 45,
+        "drawCalls": 45,
+        "triangles": 3032,
+        "materials": 8,
+        "textures": 0
+      },
+      "removed": {
+        "sprites": 0,
+        "instanced": 0,
+        "cameras": 0,
+        "others": 0
+      },
+      "collapse": {
+        "collapsed": 10,
+        "protectedNodes": 44
+      },
+      "animation": {
+        "name": "Idle",
+        "duration": 5.71199,
+        "tracks": 7,
+        "animatedNodes": 7,
+        "keys": 172
+      },
+      "glbBytes": 361544,
+      "sha256": "61c997e81dd1ddd3f39c94a03f4ce80170dd8b972b05864e66e0f54d126077bc",
+      "bakeMs": 26.7
+    },
+    {
+      "id": "env/awning-stripe",
+      "source": "env-awning.js",
+      "category": "animated",
+      "sourceStats": {
+        "nodes": 31,
+        "meshes": 27,
+        "drawCalls": 27,
+        "triangles": 956,
+        "materials": 9,
+        "textures": 2,
+        "sprites": 1,
+        "lights": 0,
+        "instancedMeshes": 0,
+        "frames": 1
+      },
+      "exportedStats": {
+        "nodes": 30,
+        "meshes": 27,
+        "drawCalls": 27,
+        "triangles": 956,
+        "materials": 9,
+        "textures": 2
+      },
+      "removed": {
+        "sprites": 1,
+        "instanced": 0,
+        "cameras": 0,
+        "others": 0
+      },
+      "collapse": {
+        "collapsed": 25,
+        "protectedNodes": 5
+      },
+      "animation": {
+        "name": "Idle",
+        "duration": 5.02655,
+        "tracks": 1,
+        "animatedNodes": 1,
+        "keys": 152
+      },
+      "glbBytes": 117680,
+      "sha256": "d4914078723f5a885ba2b47f7d874ba84a46fc4154ceb74e5603a0206b526498",
+      "bakeMs": 22
+    }
+  ]
+}

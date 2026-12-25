@@ -1,0 +1,45 @@
+{
+  "id": "env/flower-pot",
+  "source": "env-props.js",
+  "category": "animated",
+  "sourceStats": {
+    "nodes": 53,
+    "meshes": 45,
+    "drawCalls": 45,
+    "triangles": 3032,
+    "materials": 8,
+    "textures": 0,
+    "sprites": 0,
+    "lights": 0,
+    "instancedMeshes": 0,
+    "frames": 1
+  },
+  "exportedStats": {
+    "nodes": 53,
+    "meshes": 45,
+    "drawCalls": 45,
+    "triangles": 3032,
+    "materials": 8,
+    "textures": 0
+  },
+  "removed": {
+    "sprites": 0,
+    "instanced": 0,
+    "cameras": 0,
+    "others": 0
+  },
+  "collapse": {
+    "collapsed": 10,
+    "protectedNodes": 44
+  },
+  "animation": {
+    "name": "Idle",
+    "duration": 5.71199,
+    "tracks": 7,
+    "animatedNodes": 7,
+    "keys": 172
+  },
+  "glbBytes": 361544,
+  "sha256": "61c997e81dd1ddd3f39c94a03f4ce80170dd8b972b05864e66e0f54d126077bc",
+  "bakeMs": 26.7
+}

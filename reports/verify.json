@@ -1,0 +1,250 @@
+{
+  "generatedAt": "2026-12-03T14:51:25.978Z",
+  "results": [
+    {
+      "id": "env/trash-bin",
+      "ok": true,
+      "source": {
+        "triangles": 396,
+        "meshes": 12,
+        "materials": 7,
+        "textures": 0,
+        "colors": [
+          "2f5a44",
+          "223a2e",
+          "1a2a22",
+          "8d8578",
+          "2a2220",
+          "d9d2c2",
+          "f3e0b4"
+        ]
+      },
+      "glb": {
+        "triangles": 396,
+        "meshes": 7,
+        "materials": 7,
+        "textures": 0,
+        "colors": [
+          "2f5a44",
+          "223a2e",
+          "1a2a22",
+          "8d8578",
+          "2a2220",
+          "d9d2c2",
+          "f3e0b4"
+        ]
+      },
+      "bounds": {
+        "minDelta": [
+          0.00001,
+          0.00001,
+          0.00001
+        ],
+        "maxDelta": [
+          0.00001,
+          0.00001,
+          0.00001
+        ]
+      },
+      "animationCheck": null
+    },
+    {
+      "id": "env/table-set",
+      "ok": true,
+      "source": {
+        "triangles": 1184,
+        "meshes": 46,
+        "materials": 7,
+        "textures": 0,
+        "colors": [
+          "b6362e",
+          "e8ded0",
+          "ece2cf",
+          "d9a05a",
+          "2f6d66",
+          "3a6a4a",
+          "2a4a36"
+        ]
+      },
+      "glb": {
+        "triangles": 1184,
+        "meshes": 7,
+        "materials": 7,
+        "textures": 0,
+        "colors": [
+          "b6362e",
+          "e8ded0",
+          "ece2cf",
+          "d9a05a",
+          "2f6d66",
+          "3a6a4a",
+          "2a4a36"
+        ]
+      },
+      "bounds": {
+        "minDelta": [
+          0,
+          0.00001,
+          0
+        ],
+        "maxDelta": [
+          0,
+          0,
+          0
+        ]
+      },
+      "animationCheck": null
+    },
+    {
+      "id": "env/stool-stack",
+      "ok": true,
+      "source": {
+        "triangles": 768,
+        "meshes": 30,
+        "materials": 4,
+        "textures": 0,
+        "colors": [
+          "b6362e",
+          "2f6d66",
+          "d9a02c",
+          "3a5f8a"
+        ]
+      },
+      "glb": {
+        "triangles": 768,
+        "meshes": 4,
+        "materials": 4,
+        "textures": 0,
+        "colors": [
+          "b6362e",
+          "2f6d66",
+          "d9a02c",
+          "3a5f8a"
+        ]
+      },
+      "bounds": {
+        "minDelta": [
+          0,
+          0,
+          0.00001
+        ],
+        "maxDelta": [
+          0.00001,
+          0,
+          0.00001
+        ]
+      },
+      "animationCheck": null
+    },
+    {
+      "id": "env/flower-pot",
+      "ok": true,
+      "source": {
+        "triangles": 3032,
+        "meshes": 45,
+        "materials": 8,
+        "textures": 0,
+        "colors": [
+          "b45a3a",
+          "d9b48a",
+          "3a2a20",
+          "4e7a3e",
+          "e2604a",
+          "ffe08a",
+          "ffd45a",
+          "f0f0e0"
+        ]
+      },
+      "glb": {
+        "triangles": 3032,
+        "meshes": 18,
+        "materials": 8,
+        "textures": 0,
+        "colors": [
+          "e2604a",
+          "ffe08a",
+          "ffd45a",
+          "f0f0e0",
+          "b45a3a",
+          "d9b48a",
+          "3a2a20",
+          "4e7a3e"
+        ]
+      },
+      "bounds": {
+        "minDelta": [
+          0,
+          0.00001,
+          0
+        ],
+        "maxDelta": [
+          0.00001,
+          0.00004,
+          0
+        ]
+      },
+      "animationCheck": {
+        "durationDelta": 1.0114248549797367e-7,
+        "tracks": 7,
+        "expectedTracks": 7,
+        "maxTransformDelta": 0.000594,
+        "missing": []
+      }
+    },
+    {
+      "id": "env/awning-stripe",
+      "ok": true,
+      "source": {
+        "triangles": 956,
+        "meshes": 27,
+        "materials": 9,
+        "textures": 2,
+        "colors": [
+          "7a5636",
+          "4a3a2a",
+          "8a7a5a",
+          "3a2f24",
+          "ffffff",
+          "d7a84c",
+          "241b18",
+          "ffd88a"
+        ]
+      },
+      "glb": {
+        "triangles": 956,
+        "meshes": 9,
+        "materials": 9,
+        "textures": 2,
+        "colors": [
+          "241b18",
+          "ffd88a",
+          "7a5636",
+          "4a3a2a",
+          "8a7a5a",
+          "3a2f24",
+          "ffffff",
+          "d7a84c"
+        ]
+      },
+      "bounds": {
+        "minDelta": [
+          0,
+          0.00005,
+          0
+        ],
+        "maxDelta": [
+          0,
+          0.00003,
+          0
+        ]
+      },
+      "animationCheck": {
+        "durationDelta": 1.3987644820190326e-7,
+        "tracks": 1,
+        "expectedTracks": 1,
+        "maxTransformDelta": 0.000073,
+        "missing": []
+      }
+    }
+  ]
+}

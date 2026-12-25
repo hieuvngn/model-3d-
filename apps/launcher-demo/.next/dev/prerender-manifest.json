@@ -1,0 +1,18 @@
+{
+  "version": 4,
+  "routes": {
+    "/play/night-market": {}
+  },
+  "dynamicRoutes": {
+    "/play/[game]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/play/[game]",
+      "routeRegex": "^\\/play\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
+  "notFoundRoutes": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "env/awning-stripe",
+  "source": "env-awning.js",
+  "category": "animated",
+  "sourceStats": {
+    "nodes": 31,
+    "meshes": 27,
+    "drawCalls": 27,
+    "triangles": 956,
+    "materials": 9,
+    "textures": 2,
+    "sprites": 1,
+    "lights": 0,
+    "instancedMeshes": 0,
+    "frames": 1
+  },
+  "exportedStats": {
+    "nodes": 30,
+    "meshes": 27,
+    "drawCalls": 27,
+    "triangles": 956,
+    "materials": 9,
+    "textures": 2
+  },
+  "removed": {
+    "sprites": 1,
+    "instanced": 0,
+    "cameras": 0,
+    "others": 0
+  },
+  "collapse": {
+    "collapsed": 25,
+    "protectedNodes": 5
+  },
+  "animation": {
+    "name": "Idle",
+    "duration": 5.02655,
+    "tracks": 1,
+    "animatedNodes": 1,
+    "keys": 152
+  },
+  "glbBytes": 117680,
+  "sha256": "d4914078723f5a885ba2b47f7d874ba84a46fc4154ceb74e5603a0206b526498",
+  "bakeMs": 22
+}

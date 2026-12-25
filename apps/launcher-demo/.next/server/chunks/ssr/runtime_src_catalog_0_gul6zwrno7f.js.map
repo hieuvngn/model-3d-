@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../../runtime/src/catalog.js"],"sourcesContent":["// Pure metadata. This module MUST stay free of three.js imports so the game\n// launcher can render it without pulling any 3D code into its bundle.\nexport const GAMES = [\n  {\n    id: 'night-market',\n    title: 'Chợ Đêm Giấy',\n    tagline: 'Dạo một vòng chợ đêm bằng giấy cắt.',\n    description:\n      'Bản demo tối giản dùng các asset GLB đã bake từ thư viện procedural: bàn ghế, ghế đẩu, thùng rác, chậu hoa và mái che.',\n    levels: [\n      { id: 'stall-row', title: 'Dãy sạp' },\n      { id: 'courtyard', title: 'Sân nhỏ' },\n    ],\n  },\n];\n\nexport function getGame(id) {\n  return GAMES.find((game) => game.id === id) ?? null;\n}\n"],"names":["GAMES","id","title","tagline","description","levels","getGame","find","game"],"mappings":"AAEO,IAAMA,EAAQ,CACnB,CACEC,GAAI,eACJC,MAAO,eACPC,QAAS,sCACTC,YACE,yHACFC,OAAQ,CACN,CAAEJ,GAAI,YAAaC,MAAO,SAAU,EACpC,CAAED,GAAI,YAAaC,MAAO,SAAU,EACrC,AACH,EACD,oBAEM,SAASI,AAAQL,CAAE,EACxB,OAAOD,EAAMO,IAAI,CAAC,AAACC,GAASA,EAAKP,EAAE,GAAKA,IAAO,IACjD"}},
+    {"offset": {"line": 0, "column": 409}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

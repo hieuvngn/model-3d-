@@ -1,0 +1,39 @@
+{
+  "id": "env/stool-stack",
+  "source": "env-furniture.js",
+  "category": "static",
+  "sourceStats": {
+    "nodes": 37,
+    "meshes": 30,
+    "drawCalls": 30,
+    "triangles": 768,
+    "materials": 4,
+    "textures": 0,
+    "sprites": 0,
+    "lights": 0,
+    "instancedMeshes": 0,
+    "frames": 0
+  },
+  "exportedStats": {
+    "nodes": 37,
+    "meshes": 30,
+    "drawCalls": 30,
+    "triangles": 768,
+    "materials": 4,
+    "textures": 0
+  },
+  "removed": {
+    "sprites": 0,
+    "instanced": 0,
+    "cameras": 0,
+    "others": 0
+  },
+  "collapse": {
+    "collapsed": 30,
+    "protectedNodes": 0
+  },
+  "animation": null,
+  "glbBytes": 100096,
+  "sha256": "c9f168c230ab1866bc51bb0e691543fcb1b586d8425069ef57fcbe231898e87a",
+  "bakeMs": 6.2
+}

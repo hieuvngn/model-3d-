@@ -1,0 +1,18 @@
+{
+  "name": "@wenji/three-assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./boot": "./src/boot.js",
+    "./catalog": "./src/catalog.js",
+    "./games/*": "./src/games/*/index.js"
+  },
+  "peerDependencies": {
+    "three": "0.149.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

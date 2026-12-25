@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-03T14:44:30.494Z",
+  "method": "Each measurement runs in a fresh Node process with --expose-gc. Source: prepareFixture + build; GLB: fetch-equivalent local read + GLTFLoader.parseAsync (Meshopt decoding). Heap is GC-adjusted.",
+  "totals": {
+    "source": {
+      "ms": 101.15,
+      "heapKB": 5024,
+      "geometryKB": 591.1,
+      "drawCalls": 160,
+      "triangles": 6336,
+      "materials": 35
+    },
+    "glb": {
+      "ms": 78.28,
+      "heapKB": 4393,
+      "geometryKB": 160.29999999999998,
+      "drawCalls": 45,
+      "triangles": 6336,
+      "materials": 35
+    },
+    "bytes": 124948,
+    "gzipBytes": 45505,
+    "brotliBytes": 39267
+  },
+  "rows": [
+    {
+      "id": "env/trash-bin",
+      "category": "static",
+      "source": {
+        "mode": "source",
+        "id": "env/trash-bin",
+        "ms": 22.6,
+        "heapKB": 886,
+        "geometryKB": 37.1,
+        "drawCalls": 12,
+        "triangles": 396,
+        "materials": 7,
+        "textures": 0
+      },
+      "glb": {
+        "mode": "glb",
+        "id": "env/trash-bin",
+        "ms": 6.27,
+        "heapKB": 318,
+        "geometryKB": 16.2,
+        "drawCalls": 7,
+        "triangles": 396,
+        "materials": 7,
+        "textures": 0
+      },
+      "bytes": 16880,
+      "gzipBytes": 6094,
+      "brotliBytes": 5296
+    },
+    {
+      "id": "env/table-set",
+      "category": "static",
+      "source": {
+        "mode": "source",
+        "id": "env/table-set",
+        "ms": 17.54,
+        "heapKB": 1084,
+        "geometryKB": 111,
+        "drawCalls": 46,
+        "triangles": 1184,
+        "materials": 7,
+        "textures": 0
+      },
+      "glb": {
+        "mode": "glb",
+        "id": "env/table-set",
+        "ms": 6.25,
+        "heapKB": 319,
+        "geometryKB": 48.6,
+        "drawCalls": 7,
+        "triangles": 1184,
+        "materials": 7,
+        "textures": 0
+      },
+      "bytes": 30464,
+      "gzipBytes": 12102,
+      "brotliBytes": 10639
+    },
+    {
+      "id": "env/stool-stack",
+      "category": "static",
+      "source": {
+        "mode": "source",
+        "id": "env/stool-stack",
+        "ms": 19.67,
+        "heapKB": 940,
+        "geometryKB": 72,
+        "drawCalls": 30,
+        "triangles": 768,
+        "materials": 4,
+        "textures": 0
+      },
+      "glb": {
+        "mode": "glb",
+        "id": "env/stool-stack",
+        "ms": 5.76,
+        "heapKB": 240,
+        "geometryKB": 31.5,
+        "drawCalls": 4,
+        "triangles": 768,
+        "materials": 4,
+        "textures": 0
+      },
+      "bytes": 19312,
+      "gzipBytes": 9270,
+      "brotliBytes": 8173
+    },
+    {
+      "id": "env/flower-pot",
+      "category": "animated",
+      "source": {
+        "mode": "source",
+        "id": "env/flower-pot",
+        "ms": 20.26,
+        "heapKB": 1052,
+        "geometryKB": 284.3,
+        "drawCalls": 45,
+        "triangles": 3032,
+        "materials": 8,
+        "textures": 0
+      },
+      "glb": {
+        "mode": "glb",
+        "id": "env/flower-pot",
+        "ms": 8,
+        "heapKB": 477,
+        "geometryKB": 25.9,
+        "drawCalls": 18,
+        "triangles": 3032,
+        "materials": 8,
+        "textures": 0
+      },
+      "bytes": 27240,
+      "gzipBytes": 7555,
+      "brotliBytes": 6259
+    },
+    {
+      "id": "env/awning-stripe",
+      "category": "animated",
+      "source": {
+        "mode": "source",
+        "id": "env/awning-stripe",
+        "ms": 21.08,
+        "heapKB": 1062,
+        "geometryKB": 86.7,
+        "drawCalls": 27,
+        "triangles": 956,
+        "materials": 9,
+        "textures": 2
+      },
+      "glb": {
+        "mode": "glb",
+        "id": "env/awning-stripe",
+        "ms": 52,
+        "heapKB": 3039,
+        "geometryKB": 38.1,
+        "drawCalls": 9,
+        "triangles": 956,
+        "materials": 9,
+        "textures": 2
+      },
+      "bytes": 31052,
+      "gzipBytes": 10484,
+      "brotliBytes": 8900
+    }
+  ]
+}

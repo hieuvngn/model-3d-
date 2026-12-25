@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "version": "v1-93fd90b266",
+  "generatedAt": "2026-12-03T14:51:26.276Z",
+  "baseUrl": "/assets",
+  "assets": {
+    "env/trash-bin": {
+      "url": "v1/env-trash-bin.a9c7e84f.glb",
+      "bytes": 16880,
+      "sha256": "a9c7e84fe3a3a098be466fae79082c2a9dd2bf3fd353e24092fc2990ef033970",
+      "category": "static",
+      "source": "env-props.js",
+      "animations": [],
+      "stats": {
+        "drawCalls": 7,
+        "triangles": 396,
+        "materials": 7,
+        "textures": 0
+      }
+    },
+    "env/table-set": {
+      "url": "v1/env-table-set.2e5b66a3.glb",
+      "bytes": 30464,
+      "sha256": "2e5b66a340c90ccbb76c465d1f65a64e2fa58b63e155e7205cd574dd22606f30",
+      "category": "static",
+      "source": "env-furniture.js",
+      "animations": [],
+      "stats": {
+        "drawCalls": 7,
+        "triangles": 1184,
+        "materials": 7,
+        "textures": 0
+      }
+    },
+    "env/stool-stack": {
+      "url": "v1/env-stool-stack.fafa9552.glb",
+      "bytes": 19312,
+      "sha256": "fafa95525bf866a615e5faad68a2f16eaaecf1de2bae34235839dcb5779105db",
+      "category": "static",
+      "source": "env-furniture.js",
+      "animations": [],
+      "stats": {
+        "drawCalls": 4,
+        "triangles": 768,
+        "materials": 4,
+        "textures": 0
+      }
+    },
+    "env/flower-pot": {
+      "url": "v1/env-flower-pot.d07435b4.glb",
+      "bytes": 27240,
+      "sha256": "d07435b4a153c9635da738e71463487c80cd46b73f916647006d5a9b123a7f6a",
+      "category": "animated",
+      "source": "env-props.js",
+      "animations": [
+        {
+          "name": "Idle",
+          "duration": 5.71199,
+          "tracks": 7
+        }
+      ],
+      "stats": {
+        "drawCalls": 18,
+        "triangles": 3032,
+        "materials": 8,
+        "textures": 0
+      }
+    },
+    "env/awning-stripe": {
+      "url": "v1/env-awning-stripe.799b1cfe.glb",
+      "bytes": 31052,
+      "sha256": "799b1cfeb307ee4bf8fc1a74291557588f578ca6c644229439822e893edc0107",
+      "category": "animated",
+      "source": "env-awning.js",
+      "animations": [
+        {
+          "name": "Idle",
+          "duration": 5.02655,
+          "tracks": 1
+        }
+      ],
+      "stats": {
+        "drawCalls": 9,
+        "triangles": 956,
+        "materials": 9,
+        "textures": 2
+      }
+    }
+  },
+  "games": {
+    "night-market": {
+      "title": "Chợ Đêm Giấy",
+      "shared": [
+        "env/table-set",
+        "env/stool-stack",
+        "env/trash-bin",
+        "env/flower-pot"
+      ],
+      "levels": {
+        "stall-row": {
+          "assets": [
+            "env/awning-stripe"
+          ]
+        },
+        "courtyard": {
+          "assets": []
+        }
+      }
+    }
+  }
+}

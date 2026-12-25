@@ -1,0 +1,39 @@
+{
+  "id": "env/trash-bin",
+  "source": "env-props.js",
+  "category": "static",
+  "sourceStats": {
+    "nodes": 13,
+    "meshes": 12,
+    "drawCalls": 12,
+    "triangles": 396,
+    "materials": 7,
+    "textures": 0,
+    "sprites": 0,
+    "lights": 0,
+    "instancedMeshes": 0,
+    "frames": 0
+  },
+  "exportedStats": {
+    "nodes": 13,
+    "meshes": 12,
+    "drawCalls": 12,
+    "triangles": 396,
+    "materials": 7,
+    "textures": 0
+  },
+  "removed": {
+    "sprites": 0,
+    "instanced": 0,
+    "cameras": 0,
+    "others": 0
+  },
+  "collapse": {
+    "collapsed": 12,
+    "protectedNodes": 0
+  },
+  "animation": null,
+  "glbBytes": 49648,
+  "sha256": "38b9b0f9509388fdc5fec6b69830580bba8ae13092d0821b9f63ad50172518dd",
+  "bakeMs": 39
+}

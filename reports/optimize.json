@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-03T14:51:25.564Z",
+  "assets": [
+    {
+      "id": "env/trash-bin",
+      "category": "static",
+      "beforeBytes": 49648,
+      "afterBytes": 16880,
+      "savedPct": 66,
+      "before": {
+        "nodes": 14,
+        "meshes": 12,
+        "drawCalls": 12,
+        "renderTriangles": 396,
+        "triangles": 396,
+        "vertices": 1188,
+        "materials": 7,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": []
+      },
+      "after": {
+        "nodes": 7,
+        "meshes": 7,
+        "drawCalls": 7,
+        "renderTriangles": 396,
+        "triangles": 396,
+        "vertices": 1188,
+        "materials": 7,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ]
+      },
+      "drawCallReduction": 5,
+      "optimizeMs": 28
+    },
+    {
+      "id": "env/table-set",
+      "category": "static",
+      "beforeBytes": 153828,
+      "afterBytes": 30464,
+      "savedPct": 80.2,
+      "before": {
+        "nodes": 52,
+        "meshes": 46,
+        "drawCalls": 46,
+        "renderTriangles": 1184,
+        "triangles": 1184,
+        "vertices": 3552,
+        "materials": 7,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": []
+      },
+      "after": {
+        "nodes": 7,
+        "meshes": 7,
+        "drawCalls": 7,
+        "renderTriangles": 1184,
+        "triangles": 1184,
+        "vertices": 3552,
+        "materials": 7,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ]
+      },
+      "drawCallReduction": 39,
+      "optimizeMs": 20
+    },
+    {
+      "id": "env/stool-stack",
+      "category": "static",
+      "beforeBytes": 100096,
+      "afterBytes": 19312,
+      "savedPct": 80.7,
+      "before": {
+        "nodes": 38,
+        "meshes": 30,
+        "drawCalls": 30,
+        "renderTriangles": 768,
+        "triangles": 768,
+        "vertices": 2304,
+        "materials": 4,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": []
+      },
+      "after": {
+        "nodes": 4,
+        "meshes": 4,
+        "drawCalls": 4,
+        "renderTriangles": 768,
+        "triangles": 768,
+        "vertices": 2304,
+        "materials": 4,
+        "textures": 0,
+        "animationChannels": 0,
+        "animations": 0,
+        "extensions": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ]
+      },
+      "drawCallReduction": 26,
+      "optimizeMs": 20
+    },
+    {
+      "id": "env/flower-pot",
+      "category": "animated",
+      "beforeBytes": 361544,
+      "afterBytes": 27240,
+      "savedPct": 92.5,
+      "before": {
+        "nodes": 54,
+        "meshes": 45,
+        "drawCalls": 45,
+        "renderTriangles": 3032,
+        "triangles": 3032,
+        "vertices": 9096,
+        "materials": 8,
+        "textures": 0,
+        "animationChannels": 7,
+        "animations": 1,
+        "extensions": []
+      },
+      "after": {
+        "nodes": 26,
+        "meshes": 12,
+        "drawCalls": 18,
+        "renderTriangles": 3032,
+        "triangles": 2552,
+        "vertices": 7656,
+        "materials": 8,
+        "textures": 0,
+        "animationChannels": 7,
+        "animations": 1,
+        "extensions": [
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ]
+      },
+      "drawCallReduction": 27,
+      "optimizeMs": 20
+    },
+    {
+      "id": "env/awning-stripe",
+      "category": "animated",
+      "beforeBytes": 117680,
+      "afterBytes": 31052,
+      "savedPct": 73.6,
+      "before": {
+        "nodes": 31,
+        "meshes": 27,
+        "drawCalls": 27,
+        "renderTriangles": 956,
+        "triangles": 956,
+        "vertices": 2766,
+        "materials": 9,
+        "textures": 2,
+        "animationChannels": 1,
+        "animations": 1,
+        "extensions": [
+          "KHR_materials_unlit",
+          "KHR_texture_transform"
+        ]
+      },
+      "after": {
+        "nodes": 11,
+        "meshes": 9,
+        "drawCalls": 9,
+        "renderTriangles": 956,
+        "triangles": 956,
+        "vertices": 2764,
+        "materials": 9,
+        "textures": 2,
+        "animationChannels": 1,
+        "animations": 1,
+        "extensions": [
+          "KHR_materials_unlit",
+          "KHR_texture_transform",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization",
+          "EXT_meshopt_compression"
+        ]
+      },
+      "drawCallReduction": 18,
+      "optimizeMs": 23
+    }
+  ]
+}

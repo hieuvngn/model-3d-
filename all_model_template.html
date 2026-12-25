@@ -1,0 +1,487 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Đêm Rừng Giấy</title>
+<meta name="description" content="Cảnh đêm 3D thư giãn theo phong cách giấy cắt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<style>
+/* Layout: canvas toàn màn hình, một nút ở góc trên phải */
+:root{
+  --sky:#222d5e; --paper:#f3e8cf; --ink:#4a3b2c; --shade:#c9b995;
+  --font:'Patrick Hand','Comic Sans MS',cursive;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:var(--sky);color:var(--paper);overflow:hidden;font-family:var(--font)}
+#stage{position:relative;width:100%;height:100%;overflow:hidden}
+canvas#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas#scene:active{cursor:grabbing}
+#grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.4}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(10,12,35,.38))}
+#bar{position:absolute;top:12px;right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:10px;z-index:2}
+#bar button{
+  font:20px var(--font);color:var(--ink);background:var(--paper);border:0;
+  border-radius:6px 14px 8px 16px;padding:8px 20px;box-shadow:0 3px 0 var(--shade),0 6px 14px rgba(0,0,0,.25);cursor:pointer}
+#bar button[aria-pressed="true"]{background:#ffd89a}
+#bar button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shade)}
+#bar button:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
+.tag{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:17px;line-height:1;
+  color:var(--ink);background:var(--paper);padding:4px 9px 5px;border-radius:4px 10px 5px 11px;box-shadow:0 2px 0 var(--shade)}
+.tag.animal{background:#bde4f4;box-shadow:0 2px 0 #7fafc4}
+.tag.person{background:#ffc4d6;box-shadow:0 2px 0 #c9859b}
+#error{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;font-size:20px}
+</style>
+
+<div id="stage">
+  <canvas id="scene" aria-label="Cảnh đêm rừng giấy 3D. Kéo để xoay, cuộn để phóng to."></canvas>
+  <div id="vignette"></div>
+  <canvas id="grain" aria-hidden="true"></canvas>
+  <div id="tags" aria-live="polite"></div>
+  <div id="bar">
+    <button id="names" type="button" aria-pressed="false">Hiện tên</button>
+    <button id="tour" type="button" aria-pressed="false">Dạo cảnh</button>
+  </div>
+  <div id="error" hidden>Không tải được cảnh 3D. Hãy tải lại trang hoặc dùng trình duyệt có hỗ trợ WebGL.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="models/core.js"></script>
+<script src="models/person.js"></script>
+<script src="models/ao-dai.js"></script>
+<script src="models/angler.js"></script>
+<script src="models/lantern-girl.js"></script>
+<script src="models/kite-boy.js"></script>
+<script src="models/reader.js"></script>
+<script src="models/flora.js"></script>
+<script src="models/tree.js"></script>
+<script src="models/flamboyant.js"></script>
+<script src="models/palm.js"></script>
+<script src="models/bamboo.js"></script>
+<script src="models/birch.js"></script>
+<script src="models/banana.js"></script>
+<script src="models/grass.js"></script>
+<script src="models/flowers.js"></script>
+<script src="models/fireflies.js"></script>
+<script src="models/petals.js"></script>
+<script src="models/undergrowth.js"></script>
+<script src="models/bang.js"></script>
+<script src="models/house.js"></script>
+<script src="models/house-stilt.js"></script>
+<script src="models/house-tiled.js"></script>
+<script src="models/house-hut.js"></script>
+<script src="models/waterfall.js"></script>
+<script src="models/deer.js"></script>
+<script src="models/fox.js"></script>
+<script src="models/rabbit.js"></script>
+<script src="models/duck.js"></script>
+<script src="models/owl.js"></script>
+<script src="models/frog.js"></script>
+<script src="models/butterfly.js"></script>
+<script src="models/index.js"></script>
+<script>
+(() => {
+const canvas = document.getElementById('scene');
+const showError = () => { document.getElementById('error').hidden = false; };
+if (!window.THREE) { showError(); return; }
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { showError(); return; }
+
+const T = THREE;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+// Ngẫu nhiên cố định để cảnh giống nhau mỗi lần mở
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const range = (a, b) => a + (b - a) * rnd();
+const pick = arr => arr[Math.floor(rnd() * arr.length)];
+
+const scene = new T.Scene();
+scene.fog = new T.Fog(0x3d4a86, 28, 85);
+const camera = new T.PerspectiveCamera(45, 1, 0.5, 400);
+
+/* ---------- Ánh sáng ---------- */
+scene.add(new T.HemisphereLight(0xc3ceff, 0x536540, 0.72));
+const sun = new T.DirectionalLight(0xffeccb, 0.62);
+sun.position.set(-12, 22, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 70 });
+sun.shadow.bias = -0.0008;
+sun.shadow.normalBias = 0.04;
+sun.shadow.radius = 3;
+scene.add(sun);
+
+const mat = (color, extra = {}) => new T.MeshPhongMaterial({ color, specular: 0x000000, flatShading: true, ...extra });
+const flat = (color, extra = {}) => new T.MeshBasicMaterial({ color, fog: false, ...extra });
+const dummy = new T.Object3D();
+
+/* ---------- Bầu trời ---------- */
+scene.add(new T.Mesh(new T.SphereGeometry(200, 32, 24), new T.ShaderMaterial({
+  side: T.BackSide, depthWrite: false,
+  uniforms: { top: { value: new T.Color(0x1e2955) }, mid: { value: new T.Color(0x35427c) }, low: { value: new T.Color(0x6a6c9e) } },
+  vertexShader: 'varying vec3 p; void main(){p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'uniform vec3 top,mid,low; varying vec3 p; void main(){float h=normalize(p).y; vec3 c=mix(low,mid,smoothstep(0.,.14,h)); c=mix(c,top,smoothstep(.12,.42,h)); gl_FragColor=vec4(c,1.);}'
+})));
+
+// Trăng với các vòng giấy
+const moon = new T.Group();
+[[10, 0x8c9bd0, .16], [7, 0xaab4da, .28], [4.3, 0xffedb5, 1]].forEach(([r, c, o], i) => {
+  const m = new T.Mesh(new T.CircleGeometry(r, 64), flat(c, { transparent: o < 1, opacity: o, depthWrite: false }));
+  m.position.z = i * .2; moon.add(m);
+});
+[[1.1, -.9, .8], [-.5, -2, .4], [1.9, 1.2, .35]].forEach(([x, y, r]) => {
+  const m = new T.Mesh(new T.CircleGeometry(r, 24), flat(0xf1d894));
+  m.position.set(x, y, .6); moon.add(m);
+});
+moon.position.set(1, 24, -90);
+scene.add(moon);
+
+// Sao 4 cánh
+const starShape = new T.Shape();
+starShape.moveTo(0, 1);
+[[1, 0], [0, -1], [-1, 0], [0, 1]].forEach(([x, y]) => starShape.quadraticCurveTo(0, 0, x, y));
+const stars = new T.InstancedMesh(new T.ShapeGeometry(starShape, 6), flat(0xfff4d6), 110);
+const starData = Array.from({ length: 110 }, () => ({
+  x: range(-95, 95), y: range(17, 66), z: range(-110, -96), s: rnd() < .14 ? range(.65, .95) : range(.16, .4), p: range(0, 6.28)
+}));
+stars.frustumCulled = false;
+scene.add(stars);
+
+// Mây: vẽ nhiều lớp giấy lên canvas
+function cloudTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d');
+  const puffs = [[110, 180, 55], [180, 135, 70], [270, 110, 82], [350, 148, 62], [415, 185, 48], [230, 180, 60], [320, 185, 58]]
+    .map(([x, y, r]) => [x + range(-12, 12), y + range(-10, 6), r * range(.85, 1.08)]);
+  const body = (grow, color, dy) => {
+    g.fillStyle = color; g.beginPath();
+    puffs.forEach(([x, y, r]) => { g.moveTo(x + r + grow, y + dy); g.arc(x, y + dy, r + grow, 0, 7); });
+    g.roundRect ? g.roundRect(70 - grow, 170 + dy - grow, 385 + grow * 2, 60 + grow * 2, 30)
+                : g.rect(70 - grow, 170 + dy - grow, 385 + grow * 2, 60 + grow * 2);
+    g.fill();
+  };
+  g.save(); g.beginPath(); g.rect(0, 0, 512, 232); g.clip();
+  body(5, 'rgba(14,20,55,.28)', 9);
+  body(4, '#7f8cc4', 0);
+  body(0, '#5e6baa', 0);
+  g.lineWidth = 5; g.strokeStyle = 'rgba(150,163,214,.38)';
+  puffs.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r * .68, Math.PI * 1.05, Math.PI * 1.75); g.stroke(); });
+  g.restore();
+  return new T.CanvasTexture(c);
+}
+const clouds = [[-52, 22, -80, 40], [-24, 39, -88, 22], [29, 34, -85, 22], [-7, 25, -78, 17], [22, 15, -92, 25], [57, 25, -82, 40]]
+  .map(([x, y, z, w]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, w / 2), flat(0xffffff, { map: cloudTexture(), transparent: true, depthWrite: false }));
+    m.position.set(x, y, z); m.userData = { x, p: range(0, 6) }; scene.add(m); return m;
+  });
+
+// Núi xa
+function ridge(z, base, amp, color, phase) {
+  const s = new T.Shape(); s.moveTo(-140, -10);
+  for (let x = -140; x <= 140; x += 4) s.lineTo(x, base + Math.sin(x * .065 + phase) * amp + Math.sin(x * .17 + phase * 2) * amp * .35);
+  s.lineTo(140, -10);
+  const m = new T.Mesh(new T.ShapeGeometry(s), flat(color)); m.position.z = z; scene.add(m);
+}
+ridge(-95, 12, 3.6, 0x46528f, 1.2);
+ridge(-70, 5, 2.6, 0x39467a, 4);
+
+/* ---------- Mặt đất và suối ---------- */
+const riverX = z => 1.4 + Math.sin(z * .19 + .6) * 1.5 + Math.max(0, z + 4) * .12;
+const riverW = z => 1.25 + Math.max(0, z + 10) * .045;
+const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+function groundY(x, z) {
+  const d = Math.abs(x - riverX(z)) - riverW(z);
+  const hill = (Math.sin(x * .31 + 1) * Math.cos(z * .27) * .45 + Math.sin(x * .13 - z * .19) * .35) * smooth(.5, 5, d);
+  return hill - (1 - smooth(-.5, .35, d)) * .8;
+}
+const gGeo = new T.PlaneGeometry(110, 75, 150, 110);
+gGeo.rotateX(-Math.PI / 2); gGeo.translate(0, 0, -8);
+const gp = gGeo.attributes.position, gc = [];
+const grassA = new T.Color(0x5f8f45), grassB = new T.Color(0x84ad52), bank = new T.Color(0xb0a184);
+for (let i = 0; i < gp.count; i++) {
+  const x = gp.getX(i), z = gp.getZ(i), y = groundY(x, z);
+  gp.setY(i, y);
+  const d = Math.abs(x - riverX(z)) - riverW(z);
+  const c = d < .45 ? bank : grassA.clone().lerp(grassB, .5 + .5 * Math.sin(x * .4) * Math.sin(z * .33));
+  gc.push(c.r, c.g, c.b);
+}
+gGeo.setAttribute('color', new T.Float32BufferAttribute(gc, 3));
+gGeo.computeVertexNormals();
+const ground = new T.Mesh(gGeo, mat(0xffffff, { vertexColors: true, flatShading: false }));
+ground.receiveShadow = true; scene.add(ground);
+
+function ribbon(offA, offB, y, material) {
+  const v = [], idx = [], n = 120;
+  for (let i = 0; i <= n; i++) {
+    const z = -24 + 44 * i / n;
+    v.push(riverX(z) + offA(z), y, z, riverX(z) + offB(z), y, z);
+    if (i < n) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, material); m.receiveShadow = true; scene.add(m);
+}
+ribbon(z => -riverW(z) - .15, z => riverW(z) + .15, -.24, mat(0x35588c, { flatShading: false }));
+ribbon(z => -riverW(z) + .02, z => -riverW(z) + .12, -.22, mat(0xc4d6ee));
+ribbon(z => riverW(z) - .12, z => riverW(z) - .02, -.22, mat(0xc4d6ee));
+
+// Gợn sóng trắng trôi theo dòng
+const arc = new T.RingGeometry(.4, .44, 20, 1, Math.PI * .2, Math.PI * .6);
+arc.rotateX(-Math.PI / 2);
+const waves = Array.from({ length: 70 }, () => {
+  const m = new T.Mesh(arc, new T.MeshBasicMaterial({ color: 0xcfdcf5, transparent: true, opacity: .55 }));
+  m.userData = { z: range(-22, 14), u: range(-.7, .7), s: range(.6, 1.2) }; m.scale.set(m.userData.s, 1, m.userData.s * .7);
+  scene.add(m); return m;
+});
+[[10, -.35, .55], [5, .4, .4], [0, -.2, .45], [-6, .3, .35], [-12, -.1, .35]].forEach(([z, u, r]) => {
+  const x = riverX(z) + u * riverW(z);
+  const rock = new T.Mesh(new T.DodecahedronGeometry(r), mat(0xa9a6bd));
+  rock.scale.y = .6; rock.position.set(x, -.16, z); rock.rotation.y = range(0, 3); rock.castShadow = true; scene.add(rock);
+  const foam = new T.Mesh(new T.RingGeometry(r * 1.15, r * 1.3, 18), mat(0xe3ecfa));
+  foam.rotation.x = -Math.PI / 2; foam.position.set(x, -.215, z); scene.add(foam);
+});
+
+/* ---------- Vách đá xếp lớp ---------- */
+function slab(x0, x1, zFront, y, h, color, material) {
+  const s = new T.Shape(); s.moveTo(x0, 40);
+  const steps = Math.ceil((x1 - x0) / 2.2);
+  for (let i = 0; i <= steps; i++) {
+    const x = x0 + (x1 - x0) * i / steps;
+    s.lineTo(x, -(zFront + range(-.55, .55)));
+  }
+  s.lineTo(x1, 40);
+  const g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  const m = new T.Mesh(g, material || mat(color)); m.position.y = y; m.receiveShadow = true; scene.add(m);
+}
+function cliff(x0, x1, z, colors, levels) {
+  for (let i = 0; i < levels; i++) {
+    const keep = seed, f = z - i * .9, l = x0 + (x0 > 0 ? i * .8 : 0), r = x1 - (x1 < 0 ? i * .8 : 0);
+    slab(l, r, f, i * .85 - .3, .85, colors[i % 2]);
+    seed = keep; // viền giấy trùng mép với lớp bên dưới
+    slab(l, r, f + .08, i * .85 + .52, .07, 0x9ca7b4);
+    rnd();
+  }
+}
+cliff(-55, -4.5, -21, [0x59655f, 0x626e69], 6);
+cliff(5.5, 55, -22, [0x675d82, 0x72688d], 6);
+
+/* ---------- Cây cối ---------- */
+// Model thực vật tách ở models/*.js; danh mục ở models/index.js (PM.plants)
+const V = (x, y, z) => new T.Vector3(x, y, z);
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,225,1)'); gr.addColorStop(.18, 'rgba(255,235,140,.95)'); gr.addColorStop(1, 'rgba(255,210,90,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c);
+}
+const critters = [];
+const kit = PM.createKit({
+  T, scene, groundY, riverX, riverW, smooth, glowTexture, rnd, range, pick,
+  onFrame: fn => critters.push(fn)
+});
+const { wind, time } = kit;
+
+// Tán tròn
+PM.leafyTree(kit, -14.5, -9, 1.05, PM.GREEN);
+PM.leafyTree(kit, 14, -12, 1, PM.GREEN);
+PM.leafyTree(kit, -3.5, -3, .7, PM.PINK);
+PM.leafyTree(kit, 4.9, -1.2, .6, PM.PINK);
+PM.leafyTree(kit, 5.8, -14, .82, PM.PINK);
+
+// Liễu rủ
+PM.willow(kit, -1.7, -14, .95);
+
+// Thông xếp tầng
+for (let x = -44; x <= -7; x += range(1.5, 2.8)) PM.pine(kit, x, 4.75, range(-30, -27), range(.8, 1.35));
+for (let x = 8.5; x <= 44; x += range(1.5, 2.8)) PM.pine(kit, x, 4.75, range(-31, -28), range(.8, 1.35));
+[[-13.5, -16, 1.5], [-9.5, -17.5, 1.15], [-19, -6, 1.3], [12, -17, 1.35], [18, -7, 1.45], [9, -18.5, 1]]
+  .forEach(([x, z, s]) => PM.pine(kit, x, groundY(x, z) - .1, z, s));
+
+// Cây mới
+PM.flamboyant(kit, -7.4, -8.5, 1.12); // phượng vĩ
+PM.palm(kit, 10.5, .4, .95); // dừa
+PM.bamboo(kit, -11.2, -2.2, 1); // tre
+PM.birch(kit, 7.7, -7.5, 1.05); // bạch dương
+PM.banana(kit, -6.1, 2, .9); // chuối
+
+/* ---------- Cỏ, hoa, đom đóm ---------- */
+const clovers = [[-2.5, 3.6, 1.5], [7.9, -1.8, 1.1], [-4.6, .8, 1]];
+// Khoảng cỏ thấp để cỏ ba lá và con vật không bị che
+const bare = [...clovers, [-.9, 1, 1.4], [7.2, 4.2, 1.1], [7.4, -.2, .8], [5.7, 2.2, 1], [-3.5, 1.6, 1.3], [.3, 4.3, .8], [-8.2, 2.8, 1.2], [3.2, -5.2, 1.2], [-.6, 5.6, .8], [-3.4, 4.9, .8]];
+PM.grass(kit, { count: 17000, bare });
+PM.flowers(kit, { count: 520, bare });
+PM.fireflies(kit, { count: 90 });
+PM.petals(kit, { count: 70, spots: [[-3.9, -3.2], [9.2, -.4]] });
+
+/* ---------- Cỏ thấp ---------- */
+PM.lau(kit, [[9.2, .9, 1.2], [8.3, 4, 1.05], [6.6, -3.6, .9], [-2.4, -8.5, 1], [-11.5, 2.2, 1.05], [-5.6, -4.8, .85]]);
+PM.nen(kit);
+PM.duongXi(kit, [[-10, .4, .95], [-5.7, 2.9, .75], [-4.6, -2.3, .85], [-2.2, -2.1, .65], [5.1, -.5, .7], [8, 1.2, .9], [-12, -3, 1]]);
+PM.baLa(kit, clovers);
+PM.hong(kit, [[-5.4, 4.5, 1], [-6.5, 3.8, .8], [-4.5, 5.2, .65], [8.8, 2.4, .8], [-1.9, -6, .9], [5.4, -6.5, 1]]);
+PM.bang(kit, -17.2, -1.5, 1.05); // bàng
+
+// Nhà
+PM.houseStilt(kit, { x: -11.8, z: 4.6, s: 1, yaw: .55 });
+PM.houseTiled(kit, { x: 11.8, z: 4.6, s: 1, yaw: -.55 });
+PM.houseHut(kit, { x: -16.2, z: -12, s: 1, yaw: .35 });
+PM.waterfall(kit, { x: riverX(-20.5), y: 4.8, z: -20.5, w: 2, h: 5 });
+
+
+/* ---------- Động vật ---------- */
+// PM.<tên>(kit, {x, z, yaw, s}) — dùng chung kit với cây cối và nhân vật
+const deer = PM.deer(kit, { x: -1.1, z: .8, yaw: -.55, s: .95 });
+const fox = PM.fox(kit, { x: 7.1, z: 4.1, yaw: -2.25, s: .95 });
+const rabbits = [[-3.3, 4.8, -.85, .95, 0xf7efe6, 0], [-.7, 5.5, -2.1, .78, 0xcfa981, 2.1]]
+  .map(([x, z, yaw, s, color, off]) => PM.rabbit(kit, { x, z, yaw, s, color, off }));
+const ducks = PM.ducks(kit, [[1, 0xfaf4e8, 0xe3d8c6], [.55, 0xffd84a, 0xf0b92e], [.52, 0xffdf62, 0xf0b92e], [.5, 0xffd84a, 0xe9ad28]]);
+const owl = PM.owl(kit, { x: 7.4, z: -.2, yaw: -1.8, s: 1 });
+
+// Ếch trên lá súng
+const frogZ = 3.3, frogX = riverX(frogZ) - riverW(frogZ) * .4;
+PM.lilyPad(kit, frogX, frogZ, .62, .5);
+PM.lilyPad(kit, frogX + .95, frogZ - .55, .34, 2.4);
+PM.lotus(kit, PM.lilyPad(kit, frogX + .75, frogZ + .85, .4, 4));
+const frog = PM.frog(kit, { x: frogX, z: frogZ, yaw: -1.85, s: 1.05, y: -.18 });
+
+// Bướm bay quanh hoa
+const butterflies = PM.butterflies(kit, [
+  [-2.6, 1.6, 3.4, 0xffa62b], [-6.6, 1.8, 3.4, 0x7fb6ff], [1.4, 1.9, 1.4, 0xffe14d], [5.6, 2.4, 2.4, 0xc69bff],
+  [8.4, 1.5, 4.2, 0xff8fb8], [-4.6, 2.9, -1, 0xfff3d6], [-1.6, 1.1, 5.4, 0x7fe0d0]
+]);
+
+
+/* ---------- Nhân vật ---------- */
+// Dùng chung kit với cây cối; PM.models.<tên>(kit, {x, z, yaw, s}) -> {root, body, head, arms, legs, eyes}
+const aoDai = PM.models.aoDai(kit, { x: -3.5, z: 1.6, yaw: -1.2, s: .98 });
+const angler = PM.models.angler(kit, { x: 5.55, z: 2.2, yaw: -2.75, s: .82 });
+const girl = PM.models.lanternGirl(kit, { x: .25, z: 4.3, yaw: -1.35, s: .74 });
+const kiter = PM.models.kiteBoy(kit, { x: 3, z: -5.2, yaw: -1.25, s: .78 });
+const reader = PM.models.reader(kit, { x: -8.2, z: 2.8, yaw: -.85, s: .92 });
+
+/* ---------- Nhãn tên ---------- */
+function label(name, p, follow, up, kind = 'animal') {
+  const el = document.createElement('span'); el.className = follow ? 'tag ' + kind : 'tag'; el.textContent = name; el.hidden = true;
+  document.getElementById('tags').appendChild(el); return { el, p, follow, up };
+}
+const tags = [
+  ['Phượng vĩ', -7.4, 6.3, -8.5], ['Dừa', 9.4, 5.4, .4], ['Tre', -10.8, 6.3, -2.2], ['Bạch dương', 7.7, 6.6, -7.5], ['Chuối', -6.1, 2.9, 2],
+  ['Cỏ lau', 9.2, 2.6, .9], ['Cỏ nến', riverX(6.2) - riverW(6.2) - .15, 1.35, 6.2], ['Dương xỉ', -5.7, .9, 2.9], ['Cỏ ba lá', -2.5, .7, 3.6], ['Cỏ hồng', -5.4, .75, 4.8],
+  ['Cây tán tròn', -13.6, 3.6, -8], ['Anh đào', -3.5, 3.9, -3], ['Liễu', -1.7, 5.3, -14], ['Thông', 20, 9.6, -29], ['Bàng', -17.2, 5.2, -1.5],
+  ['Nhà sàn', -11.8, 4, 4.6], ['Nhà ngói', 11.8, 3.6, 4.6], ['Lán', -16.2, 3.3, -12],
+  ['Thác', riverX(-20.5), 5.4, -20.5]
+].map(([name, x, y, z]) => label(name, V(x, y, z)));
+// Nhãn con vật bám theo vị trí của chúng
+[['Hươu', deer, 2.5], ['Cáo', fox, 1.95], ['Thỏ', rabbits[0], 1.65], ['Vịt', ducks[0].g, 1.05], ['Cú', owl, 2.5], ['Ếch', frog, .95], ['Bướm', butterflies[0], .45]]
+  .forEach(([name, obj, up]) => tags.push(label(name, V(0, 0, 0), obj, up)));
+[['Áo dài', aoDai.root, 2.5], ['Câu cá', angler.root, 1.75], ['Đèn lồng', girl.root, 1.75], ['Thả diều', kiter.root, 1.85], ['Đọc sách', reader.root, 2.1]]
+  .forEach(([name, obj, up]) => tags.push(label(name, V(0, 0, 0), obj, up, 'person')));
+let showTags = false;
+const namesBtn = document.getElementById('names'), proj = V(0, 0, 0);
+namesBtn.addEventListener('click', () => {
+  showTags = !showTags; namesBtn.setAttribute('aria-pressed', showTags); namesBtn.textContent = showTags ? 'Ẩn tên' : 'Hiện tên';
+});
+
+/* ---------- Hạt giấy phủ lên ảnh ---------- */
+const grain = document.getElementById('grain');
+function drawGrain(w, h) {
+  grain.width = w; grain.height = h;
+  const tile = document.createElement('canvas'); tile.width = tile.height = 256;
+  const g = tile.getContext('2d'), img = g.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 128 + (Math.random() - .5) * 110;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  g.globalAlpha = .35; g.strokeStyle = '#fff';
+  for (let i = 0; i < 260; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (Math.random() - .5) * 14, y + (Math.random() - .5) * 14); g.stroke();
+  }
+  const o = grain.getContext('2d'); o.fillStyle = o.createPattern(tile, 'repeat'); o.fillRect(0, 0, w, h);
+}
+
+/* ---------- Camera ---------- */
+const view = { yaw: 0, pitch: 0, dist: 22, tYaw: 0, tPitch: 0, tDist: 22 };
+const target = V(0, 4.1, -4);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pointers = new Map(); let pinch = 0, tour = false, tourT = 0;
+const tourBtn = document.getElementById('tour');
+function setTour(on) {
+  tour = on; tourT = 0; tourBtn.textContent = on ? 'Dừng dạo' : 'Dạo cảnh'; tourBtn.setAttribute('aria-pressed', on);
+  if (!on) { view.tYaw = view.yaw; view.tPitch = view.pitch; view.tDist = view.dist; }
+}
+tourBtn.addEventListener('click', () => setTour(!tour));
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; if (tour) setTour(false); });
+['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, e => { pointers.delete(e.pointerId); pinch = 0; }));
+canvas.addEventListener('pointermove', e => {
+  const prev = pointers.get(e.pointerId); if (!prev) return;
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) view.tDist = clamp(view.tDist * pinch / d, 12, 32);
+    pinch = d; return;
+  }
+  view.tYaw = clamp(view.tYaw - (e.clientX - prev[0]) * .004, -.6, .6);
+  view.tPitch = clamp(view.tPitch + (e.clientY - prev[1]) * .003, -.04, .42);
+});
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (tour) setTour(false); view.tDist = clamp(view.tDist + e.deltaY * .012, 12, 32); }, { passive: false });
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  // Màn hình dọc: mở rộng góc nhìn để vẫn thấy đủ cây
+  camera.fov = w / h < 1.4 ? Math.min(68, 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * 1.4 / (w / h)) * 180 / Math.PI) : 45;
+  camera.updateProjectionMatrix();
+  drawGrain(w, h);
+}
+addEventListener('resize', resize); resize();
+
+const clock = new T.Clock();
+let t = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05);
+  t += dt * (calm ? .25 : 1); time.value = t;
+  if (tour) {
+    tourT += dt;
+    view.tYaw = Math.sin(tourT * .17) * .42;
+    view.tPitch = .06 + Math.sin(tourT * .11) * .07;
+    view.tDist = 19 + Math.cos(tourT * .13) * 4;
+  }
+  const k = 1 - Math.exp(-dt * (tour ? 1.2 : 7));
+  view.yaw += (view.tYaw - view.yaw) * k; view.pitch += (view.tPitch - view.pitch) * k; view.dist += (view.tDist - view.dist) * k;
+  const elev = .075 + view.pitch;
+  camera.position.set(Math.sin(view.yaw) * Math.cos(elev) * view.dist, Math.sin(elev) * view.dist, Math.cos(view.yaw) * Math.cos(elev) * view.dist).add(target);
+  camera.lookAt(target);
+
+  wind.forEach(w => { w.obj.rotation.z = Math.sin(t * .9 + w.p) * w.amp; w.obj.rotation.x = Math.sin(t * .65 + w.p * 2) * w.amp * .6; });
+  clouds.forEach(c => { c.position.x = c.userData.x + Math.sin(t * .045 + c.userData.p) * 4; });
+  starData.forEach((s, i) => {
+    dummy.position.set(s.x, s.y, s.z); dummy.rotation.set(0, 0, 0);
+    dummy.scale.setScalar(s.s * (.78 + .22 * Math.sin(t * 1.7 + s.p))); dummy.updateMatrix(); stars.setMatrixAt(i, dummy.matrix);
+  });
+  stars.instanceMatrix.needsUpdate = true;
+  critters.forEach(step => step(t));
+  waves.forEach(m => {
+    const u = m.userData; u.z += dt * (calm ? .2 : .8); if (u.z > 14) u.z = -22;
+    m.position.set(riverX(u.z) + u.u * riverW(u.z), -.205, u.z);
+    m.material.opacity = .55 * smooth(-22, -19, u.z) * (1 - smooth(10, 14, u.z));
+  });
+  renderer.render(scene, camera);
+  tags.forEach(({ el, p, follow, up }) => {
+    if (follow) { p.copy(follow.position); p.y += up; }
+    proj.copy(p).project(camera);
+    const on = showTags && Math.abs(proj.x) < .96 && Math.abs(proj.y) < .96 && proj.z < 1;
+    el.hidden = !on;
+    if (on) el.style.transform = `translate(${(proj.x + 1) / 2 * canvas.clientWidth}px, ${(1 - proj.y) / 2 * canvas.clientHeight}px) translate(-50%, -100%)`;
+  });
+});
+})();
+</script>
+
+</body></html>

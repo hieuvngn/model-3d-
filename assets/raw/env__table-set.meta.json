@@ -1,0 +1,39 @@
+{
+  "id": "env/table-set",
+  "source": "env-furniture.js",
+  "category": "static",
+  "sourceStats": {
+    "nodes": 51,
+    "meshes": 46,
+    "drawCalls": 46,
+    "triangles": 1184,
+    "materials": 7,
+    "textures": 0,
+    "sprites": 0,
+    "lights": 0,
+    "instancedMeshes": 0,
+    "frames": 0
+  },
+  "exportedStats": {
+    "nodes": 51,
+    "meshes": 46,
+    "drawCalls": 46,
+    "triangles": 1184,
+    "materials": 7,
+    "textures": 0
+  },
+  "removed": {
+    "sprites": 0,
+    "instanced": 0,
+    "cameras": 0,
+    "others": 0
+  },
+  "collapse": {
+    "collapsed": 46,
+    "protectedNodes": 0
+  },
+  "animation": null,
+  "glbBytes": 153828,
+  "sha256": "122023944b530051907989632a58a715705cb37ca36709c1f23e72475f0288e4",
+  "bakeMs": 16
+}

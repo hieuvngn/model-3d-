@@ -1,0 +1,22 @@
+{
+  "name": "wenji-model-pipeline",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "runtime",
+    "apps/*"
+  ],
+  "scripts": {
+    "assets:audit": "npm --prefix tools run audit",
+    "assets:bake": "npm --prefix tools run bake",
+    "assets:optimize": "npm --prefix tools run optimize",
+    "assets:verify": "npm --prefix tools run verify",
+    "assets:benchmark": "npm --prefix tools run benchmark",
+    "assets:manifest": "npm --prefix tools run manifest",
+    "dev": "npm --workspace wenji-launcher-demo run dev",
+    "build": "npm --workspace wenji-launcher-demo run build",
+    "start": "npm --workspace wenji-launcher-demo run start",
+    "test": "npm --workspace @wenji/three-assets run test",
+    "assets:publish": "node tools/publish-r2.mjs"
+  }
+}
